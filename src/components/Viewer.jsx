@@ -1,30 +1,26 @@
 import React from 'react'
 import './Viewer.css'
+import { emotionList } from '../util/constants'
+import { getEmotionImage } from '../util/getEmotionImage'
+const Viewer = ({ emotionId, content }) => {
 
-const Viewer = ({ category = 'book', title = '', rating = 0, content = '' }) => {
-    const isBook = category === 'book'
-    const safeRating = Math.min(5, Math.max(0, Number(rating) || 0))
-    const stars = '⭐'.repeat(safeRating) || '☆'
-
+    const emotionItem = emotionList.find(
+        (item) => String(item.emotionId) == String(emotionId)
+    )
     return (
         <div className='Viewer'>
-            <section className="viewer-info-section">
-                <h4>작품 정보</h4>
-                <div className={`info-card category-${category}`}>
-                    <span className="category-badge">
-                        {isBook ? '📚 독서' : '🎬 영화'}
-                    </span>
-                    <div className="work-title">
-                        {title || '제목 없음'}
-                    </div>
-                    <div className="work-rating" aria-label={`별점 ${safeRating}점`}>
-                        {stars} <span className="rating-number">({safeRating}점)</span>
-                    </div>
+            <section className="viewer-img-section">
+                <h4>오늘의 영화</h4>
+                <div className={`emotion-img-wrapper img-${emotionId}`}>
+
+                    <img src={getEmotionImage(emotionId)} alt={emotionItem.emotionName} />
+                <div>
+                    {emotionItem.emotionName}
+                </div>
                 </div>
             </section>
-
             <section className="content-section">
-                <h4>감상평</h4>
+                <h4>오늘의 영화</h4>
                 <div className="content-wrapper">
                     {content}
                 </div>
